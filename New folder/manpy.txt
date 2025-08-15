@@ -1,0 +1,55 @@
+Strings
+
+slicing(:)
+str.strip()--removes white spaces
+str.lstrip()--removes white spaces on left
+str.rstrip()--removes white spaces on right
+
+To find substring
+str.find('substring')
+str.find('substring',si,ei)--startindex and end
+
+it returns the index number of the substring
+if no matches found returns -1
+
+str.count()
+counts the occurance of char/str
+
+str.replace(old,new)
+
+str.upper()
+str.lower()
+str.title()--every word in sentence starts with capital letter
+
+In list/tuple single element need to be seperated with comma otherwise it will treated as int/char
+
+l=[3,]
+t=(3445,)
+
+Tuple can be used as key to dictionary since it is immutable
+
+Set---no duplicates
+doesn't support indexing,slicing,repitition
+
+bytes can't changeable
+bytesarray--can change through index
+
+Immutable--applies to all basic datatypes
+variables with same value will be allocated same mem location
+
+None type
+if there is no value to assign to a varaible
+returns none if a function has nothing to print/return
+
+escape char
+\n new line  \t tab  \"  \\
+
+
+define constants with all caps
+
+
+summary
+complex 3+5j
+c.real  real part
+c.imag=imaginary part
+

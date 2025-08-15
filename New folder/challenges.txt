@@ -1,0 +1,51 @@
+challenges
+1  correct
+2 correct
+select count(film_id),
+case
+when replacement_cost between 9.99 and 19.99 then 'low'
+when replacement_cost between 20.00 and 24.99 then 'medium'
+when replacement_cost between 25.00 and 29.99 then 'high'
+end as r_c
+from film 
+group by r_c
+
+3 correct
+select film.title,film.length,category.name from film inner join film_category on
+film.film_id=film_category.film_id 
+inner join category on film_category.category_id = category.category_id
+where category.name in ('Drama','Sports') order by length desc
+
+4 correct
+select count(film.title),category.name from film inner join film_category on
+film.film_id=film_category.film_id 
+inner join category on film_category.category_id = category.category_id
+group by category.name
+
+5 correct 
+select count(film_actor.film_id) as c,actor.first_name,actor.last_name from actor left join film_actor on
+actor.actor_id=film_actor.actor_id group by actor.first_name,actor.last_name
+order by c desc
+
+6  partially correct
+
+select * from address left join customer on 
+customer.address_id=address.address_id 
+where customer.first_name is null
+
+7  no
+
+select city,sum(amount)
+from payment p left join customer c on p.customer_id=c.customer_id
+left join address a on  a.address_id=c.address_id
+left join city ci on  ci.city_id=a.city_id  group by city order by sum(amount) desc
+
+8
+select country ||', ' ||city,sum(amount)
+from payment p left join customer c on p.customer_id=c.customer_id
+left join address a on  a.address_id=c.address_id
+left join city ci on  ci.city_id=a.city_id 
+left join country co on co.country_id=ci.country_id
+group by country ||', ' ||city order by 2 asc
+
+9
